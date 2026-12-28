@@ -46,10 +46,10 @@ func (yg *Yaml2Go) AppendResult(structName string, l string) {
 	yg.Visited[line{structName, l}] = true
 }
 
-// removeUnderscores and camelize string
+// goKeyFormat converts underscore- and hyphen-separated keys to Go names.
 func goKeyFormat(key string) string {
 	var st string
-	strList := strings.Split(key, "_")
+	strList := strings.FieldsFunc(key, func(r rune) bool { return r == '_' || r == '-' })
 	for _, str := range strList {
 		st += strings.Title(str)
 	}
