@@ -85,3 +85,12 @@ func TestConvert(t *testing.T) {
 		t.Errorf("tests/example1.yaml yaml conversion incorrect")
 	}
 }
+
+func TestConvertHyphenatedKeys(t *testing.T) {
+	got, err := conversion([]byte("extra-args:\n  node-status_update-frequency: 20s\n"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	assert.Contains(t, got, "ExtraArgs ExtraArgs `yaml:\"extra-args\"`")
+	assert.Contains(t, got, "NodeStatusUpdateFrequency string `yaml:\"node-status_update-frequency\"`")
+}
